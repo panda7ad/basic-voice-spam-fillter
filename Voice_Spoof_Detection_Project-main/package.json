@@ -1,0 +1,17 @@
+{
+  "name": "voice-spoof-final",
+  "version": "1.0.0",
+  "description": "A full-stack application with login and voice spoofing analysis.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "sqlite3": "^5.1.7"
+  }
+}

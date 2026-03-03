@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - S.A.V.E.</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="index.html" class="brand-link">
+                    <span class="brand-icon">🛡️</span>
+                    <span class="brand-text">S.A.V.E.</span>
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="dashboard.html" class="nav-link active">Dashboard</a>
+                <a href="#" class="nav-link" onclick="showComingSoon('History')">History</a>
+                <a href="#" class="nav-link" onclick="showComingSoon('Live Analysis')">Live Analysis</a>
+                <a href="#" class="nav-link" onclick="showComingSoon('API Docs')">API Docs</a>
+            </div>
+            <div class="nav-actions">
+                <span class="welcome-text">Welcome, <span id="user-email">User</span></span>
+                <button id="logout-button" class="login-btn">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container dashboard-container" style="margin-top: 100px; padding-top: 2rem;">
+        <header class="dashboard-header">
+            <div>
+                <h1>Voice Spoofing Detection</h1>
+                <p>Advanced AI-powered voice authenticity verification</p>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <div class="upload-container">
+                <div class="upload-boxes">
+                    <div class="card upload-box">
+                        <h3>1. Audio for Analysis</h3>
+                        <p class="description">Upload the target audio you want to verify.</p>
+                        <input type="file" id="analysis-file-input" accept="audio/*" hidden>
+                        <div id="analysis-file-info" class="file-info">
+                            <span id="analysis-file-name">No file selected.</span>
+                        </div>
+                        <button id="analysis-upload-btn" class="upload-btn">Choose File</button>
+                    </div>
+
+                    <div class="card upload-box">
+                        <h3>2. Genuine Voice Sample</h3>
+                        <p class="description">Upload a known genuine sample for comparison.</p>
+                        <input type="file" id="sample-file-input" accept="audio/*" hidden>
+                        <div id="sample-file-info" class="file-info">
+                            <span id="sample-file-name">No file selected.</span>
+                        </div>
+                        <button id="sample-upload-btn" class="upload-btn">Choose File</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analysis-section">
+                <button id="analyze-button" class="analyze-btn" disabled>
+                    📁 Upload both files to start
+                </button>
+            </div>
+
+            <div class="card result-card">
+                <h2><span class="icon">📊</span> Voice Analysis Results</h2>
+                <div id="result-area">
+                    <p class="placeholder">Results will be displayed here after analysis.</p>
+                    <div id="loader" class="hidden"></div>
+                    <div id="result-content" class="hidden">
+                        <!-- Visual Audio Display -->
+                        <div class="audio-visual">
+                            <h3>Audio Analysis</h3>
+                            <div class="waveform-container">
+                                <div class="waveform" id="waveform"></div>
+                            </div>
+                        </div>
+
+                        <!-- Main Prediction -->
+                        <div class="prediction-section">
+                            <h3>Prediction: <span id="prediction-text"></span></h3>
+                            <h3>Confidence: <span id="score-text"></span></h3>
+                        </div>
+
+                        <!-- Threat Level Indicator -->
+                        <div class="threat-level">
+                            <h3>Threat Level: <span id="threat-level-text"></span></h3>
+                        </div>
+
+                        <!-- Detailed Analysis Breakdown -->
+                        <div class="analysis-breakdown">
+                            <h3>Analysis Breakdown</h3>
+                            <div class="checks-list">
+                                <div class="check-item">
+                                    <span class="check-icon" id="replay-icon">✅</span>
+                                    <span class="check-text">Replay Attack Check: <span id="replay-status">Passed</span></span>
+                                </div>
+                                <div class="check-item">
+                                    <span class="check-icon" id="synthesis-icon">✅</span>
+                                    <span class="check-text">Voice Synthesis Check: <span id="synthesis-status">Passed</span></span>
+                                </div>
+                                <div class="check-item">
+                                    <span class="check-icon" id="conversion-icon">✅</span>
+                                    <span class="check-text">Conversion Check: <span id="conversion-status">Passed</span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Audio File Properties -->
+                        <div class="audio-properties">
+                            <h3>Audio File Properties</h3>
+                            <div class="properties-grid">
+                                <div class="property-item">
+                                    <span class="property-label">Analysis Time:</span>
+                                    <span class="property-value" id="analysis-time">2.8 seconds</span>
+                                </div>
+                                <div class="property-item">
+                                    <span class="property-label">Audio Duration:</span>
+                                    <span class="property-value" id="audio-duration">7.2 seconds</span>
+                                </div>
+                                <div class="property-item">
+                                    <span class="property-label">Signal-to-Noise Ratio:</span>
+                                    <span class="property-value" id="snr">25 dB</span>
+                                </div>
+                                <div class="property-item">
+                                    <span class="property-label">Sample Rate:</span>
+                                    <span class="property-value" id="sample-rate">44.1 kHz</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
